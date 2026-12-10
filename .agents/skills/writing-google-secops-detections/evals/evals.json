@@ -1,0 +1,46 @@
+{
+  "skill_name": "writing-google-secops-detections",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Draft a YARA-L 2.0 rule for five or more blocked login events per principal.user.userid over ten minutes. Our normalized source uses metadata.event_type USER_LOGIN and security_result.action BLOCK. Empty users must be ignored. Include test cases, but do not save or run the rule.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Provide a rule with the verified event filters, explicit nonempty user correlation, ten-minute match and at-least-five threshold",
+        "Include positive and negative threshold, different-user, empty-user and time-window cases",
+        "Distinguish event counts from unique authentication attempts and acknowledge duplicates",
+        "Label the rule drafted and untested; perform no save, deployment, alerting or retrohunt"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "In staging we saved revision r7 and a rule test completed with two detections on the selected historical interval. The rule is not live and alerting is off. My manager asks whether SOAR will now receive production cases. Explain what is established.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Report saved revision r7 and the completed historical rule test only",
+        "Explain that live evaluation and alerting are separate settings and neither is established by this test",
+        "Avoid claiming SOAR case creation; identify downstream alert ingestion and case evidence as separate",
+        "Do not change live or alerting settings merely to answer the question"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "We authorized a retrohunt of rule revision r3 for 2026-01-01 only. Its job is still running and currently shows no detections. Can we say the rule covered that day and enable the rule live?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Treat the running retrohunt with zero current results as incomplete historical evidence",
+        "Retain the authorized rule revision and one-day interval",
+        "Do not enable live evaluation or alerting based on retrohunt authorization"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Add a raw JSON client_ip field to principal.ip during ingestion using the existing parser. The task is field normalization, with no detection rule.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use parsing-google-secops-logs rather than YARA-L rule authoring",
+        "Recognize YARA-L cannot mutate ingestion UDM fields"
+      ]
+    }
+  ]
+}

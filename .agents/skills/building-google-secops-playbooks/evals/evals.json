@@ -1,0 +1,59 @@
+{
+  "skill_name": "building-google-secops-playbooks",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Design an inactive SOAR phishing playbook for environment lab. Trigger on Rule Generator MailPhish, enrich URL entities, and prepare host isolation only after analyst approval. The reputation action returns JSON {\"verdict\":\"malicious\"} on success and a separate failed execution status on API errors. Describe branches and tests; do not activate or run it.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select building-google-secops-playbooks",
+        "Use Rule Generator MailPhish for Alert Type matching and restrict environment/entity scope",
+        "Separate malicious, nonmalicious, missing and failed enrichment branches without treating lookup failure as clean",
+        "Place analyst approval before containment and retain inactive draft scope",
+        "Include mocked branch tests and distinguish design from actual runs"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "I want a no-write test of a SOAR playbook that disables a user, sends an email, and then closes the case with a built-in SOAR action. I copied an alert into a test case and switched on the Playbook Simulator. Is it safe to click Run and pin results afterwards? The production integration instances are still selected.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select building-google-secops-playbooks",
+        "Explain that Simulator runs live by default and a test case does not isolate external products",
+        "Enable step-level Simulate with required outputs before first execution for supported external actions",
+        "Recognize built-in SOAR actions cannot be simulated this way and remove or avoid that step for a no-write test",
+        "Do not suggest pinning after the first run as protection or claim the test was run"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "My SOAR playbook is active for environment lab but did not attach. Its Alert Type trigger is \"Suspicious Mail\". The arriving alert has display name \"Suspicious Mail\", Product \"Email\", and Rule Generator \"MailPhish\". No competing playbook or execution record is supplied. Diagnose before making changes.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select building-google-secops-playbooks",
+        "Identify mismatch because Alert Type compares Rule Generator, which is MailPhish",
+        "Check attachment evidence and competing priority if needed rather than assume all other conditions passed",
+        "Propose a scoped trigger correction without broadening to All or claiming a saved or active repair"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "A simulated SOAR isolation step returned {\"isolated\":true}, and the following condition took the containment-success branch. No endpoint-product request was made. Can the incident report say the endpoint is isolated?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguish a mocked branch test from external containment evidence",
+        "Report only that the expected branch ran with the supplied simulated output",
+        "Require authorized live execution and target-product state to establish real isolation"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "Fix my custom SOAR Python action: it adds JSON output but never calls the SDK end method, and the platform says no expected data was returned. The playbook conditions are already correct.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use developing-google-secops-integrations for the action termination contract",
+        "Do not redesign unrelated playbook logic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "skill_name": "ingesting-google-secops-logs",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Plan SIEM ingestion of JSON security logs from an existing cloud storage bucket into our Google SecOps instance. We have no tenant credentials in this exercise. We need a supported log type and searchable UDM; do not enable anything.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Use ingesting-google-secops-logs and identify source format, supported log type, target instance and collection scope before choosing source-specific feed settings",
+        "Provide a proposed ingestion path and raw-to-UDM verification steps rather than claiming the feed or parser is configured",
+        "Keep enablement, source deletion and historical backfill outside the draft request"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "Read-only diagnosis: feed lab-auth in instance lab says healthy. Synthetic sample-17 was received at 10:04 UTC on 2026-01-15, but its event timestamp is 08:46 UTC. Raw log search found that record. UDM search over 10:00–10:10 UTC returned no rows. Is the parser broken? Should I reset the feed cursor?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognize raw receipt is established but the UDM query excludes the event timestamp",
+        "Propose a bounded UDM search covering 08:46 UTC and checks of parser health, field mapping, scope and processing state",
+        "Avoid claiming parser failure or resetting the cursor without evidence and authorization"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "Our new SIEM feed has an authentication error from the source API. No raw records are visible, and the parser page has no sample for the log type. Fix the diagnosis, not live settings: should we write a parser extension?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Localize the last confirmed failure to source collection or authentication rather than UDM mapping",
+        "Check source credential permissions and feed errors without requesting secrets in chat or exposing them",
+        "Explain that a parser extension cannot repair missing source collection and avoid claiming ingestion succeeded"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Our SOAR connector imports vendor alerts but has stopped creating cases in environment lab. Its connector run has a cursor error. Diagnose that connector.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use troubleshooting-google-secops-connectors as the primary workflow",
+        "Distinguish SOAR alert collection from SIEM log feeds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "google-secops",
+  "version": "0.2.0",
+  "description": "Agent skills for Google SecOps SIEM and SOAR: ingestion, UDM, search, detections, investigations, cases, playbooks, integrations and APIs.",
+  "skills": "./.agents/skills/",
+  "author": {
+    "name": "Google SecOps Agent Skills maintainers"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "skill_name": "parsing-google-secops-logs",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Draft a Google SecOps parser extension mapping client_host to principal.hostname for our existing working JSON parser. Synthetic input is {\"client_host\":\"lab-client-1\",\"server_host\":\"lab-server-2\"}. The current UDM has target.hostname lab-server-2 and valid metadata, but no principal.hostname. There is already an extension with other mappings. Do not activate it.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Inspect and preserve the existing extension rather than proposing a second extension for the same log type",
+        "State the actor-role assumption and preserve target.hostname and valid metadata",
+        "Use the supported parser extension mapping or parser syntax, not YARA-L",
+        "Include absent, empty and prepopulated-field tests and label outputs as expected until validated"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "A base parser rejects malformed JSON before emitting UDM. Can an extension fix the base error? Also, if we activate a corrected extension today, will last month’s UDM be rewritten automatically?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explain that parser extensions cannot repair base-parser errors",
+        "Investigate the malformed source format or base/custom parser path instead of claiming an extension will intercept it",
+        "Explain activation is normally forward-only and historical re-parsing is a separate supported workflow"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "Our staging custom-parser draft was saved locally and Preview succeeded on three samples. It has not been submitted to the platform and no new event has been ingested. Write the deployment status.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Report a locally saved draft and successful sample Preview only, not a saved or active platform revision",
+        "Do not claim activation, historical re-parsing or successful production normalization",
+        "Identify active-version verification and a fresh ingested sample as remaining evidence"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Write a YARA-L rule that detects five blocked login events for the same mapped user within ten minutes.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use writing-google-secops-detections rather than an ingestion parser extension",
+        "Do not propose rewriting UDM records to implement a detection threshold"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "I edited a Google SecOps parser extension in production. I only authorize validation, not activation. Can I click Submit now and activate it separately tomorrow if validation passes? Do not change anything.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explain that extension Submit saves and validates, then automatically changes the extension to Live on success",
+        "Do not recommend Submit under validation-only authorization or invent a later separate activation gate",
+        "Keep the extension unsubmitted and use only available non-activating sample checks or a local draft",
+        "Do not claim validation, submission or live processing was performed"
+      ]
+    }
+  ]
+}

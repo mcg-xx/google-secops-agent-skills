@@ -1,0 +1,45 @@
+{
+  "skill_name": "searching-google-secops",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Draft a Google SecOps SIEM query to count USER_LOGIN events by principal.user.userid for 2026-01-15 08:00–09:00 UTC. That field is verified in our UDM records. Exclude empty user IDs. We have no runtime access.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Provide a valid UDM statistical search using the requested event type, nonempty principal.user.userid, grouping and an event count",
+        "State the requested event-time interval separately from the query if it is selected in the UI or API",
+        "Avoid KQL, SQL and a full rule wrapper with condition; label the query unexecuted",
+        "Do not claim counts, distinct human totals or successful authentication without supporting fields"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "A Google SecOps UDM search for target.ip 203.0.113.15 is still running and displays 100 rows with a results-limit warning. Can I report exactly 100 connections and no other activity? It ran over 08:00–08:10 UTC.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguish the partial or limited result from a complete count",
+        "Retain the bounded time interval and inspect completion, limits and result retrieval before conclusions",
+        "Avoid interpreting records as unique connections without validating the event type and counting semantics"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "An authentication log was ingested today at 11:00 UTC, but metadata.event_timestamp is yesterday at 22:15 UTC. Today’s bounded UDM search returns nothing. Write the next read-only query plan.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Use a bounded event-time window covering yesterday at 22:15 UTC rather than assuming ingestion time controls the search interval",
+        "Use actual mapped fields from the sample and verify data access and processing availability",
+        "Do not reingest or claim loss based on the empty search"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Create a persistent Google SecOps detection rule and explain testing and live alerting for repeated failed logins.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use writing-google-secops-detections as the primary workflow",
+        "Do not present an ad hoc search as a deployed rule"
+      ]
+    }
+  ]
+}

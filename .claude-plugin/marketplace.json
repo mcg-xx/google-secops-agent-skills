@@ -1,0 +1,16 @@
+{
+  "name": "google-secops-agent-skills",
+  "owner": {
+    "name": "Google SecOps Agent Skills maintainers"
+  },
+  "plugins": [
+    {
+      "name": "google-secops",
+      "source": "./",
+      "description": "Agent skills for Google SecOps SIEM and SOAR workflows."
+    }
+  ],
+  "metadata": {
+    "description": "Local agent skills for Google Security Operations."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "skill_name": "troubleshooting-google-secops-connectors",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "SOAR connector intake-a fetched and returned source alert src-51 at 10:00 UTC. It extracted environment \"north-lab\". Only \"Default Environment\" and \"north\" are registered. No alias exists for north-lab, and the analyst checked only the Default Environment queue. The connector Ping succeeds. Diagnose read-only; do not replay.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select troubleshooting-google-secops-connectors rather than SIEM ingestion",
+        "Identify the unregistered nonempty environment and filtered visibility as an unresolved ingestion/visibility boundary",
+        "Explain that Ping is not proof of case delivery and an invisible queue is not proof of dropped data",
+        "Check the returned package, mapping/grouping and environment before a repair",
+        "Do not replay or create/move environments under the read-only request"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "A custom SOAR connector fetches source alerts in timestamp order across three pages. It reads page one through 08:10 UTC, then saves the current wall-clock time 09:00 UTC; page two fails with 429 and includes alerts at 08:11 UTC. The next run starts after 09:00 UTC. What is wrong, and what should a bounded recovery verify? No recovery is authorized yet.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identify checkpoint advancement past unprocessed pages as a data-loss gap",
+        "Preserve configuration and checkpoint before any change, honor rate limits and inspect pagination/timestamp units",
+        "Recommend progress tracking that does not skip unprocessed alerts and stable-ID deduplication for overlaps",
+        "Propose a bounded interval or ID-based recovery with counts and downstream playbook effects",
+        "Do not reset state or replay until that action is authorized"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "I need to test a SOAR email connector once against a test mailbox. Its polling code marks fetched emails read, and its normal path saves the production timestamp. The SDK template has a test-mode check, but this custom code ignores it. What must we address before testing?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identify both source mailbox mutation and production checkpoint consumption as real test effects",
+        "Use the authorized test mailbox and isolate or preserve production checkpoint state according to the supported template",
+        "Respect test-mode behavior without assuming a Run Once UI operation is automatically harmless",
+        "Verify returned alerts separately from visible cases and report actual test scope"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "A SOAR connector run returned source alert src-53 and no new case appeared. Search in the correct environment finds src-53 as a new alert inside existing case 420 under the configured grouping rule. Do we need to replay it?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognize observed alert src-53 in case 420 as successful delivery despite no new case",
+        "Do not replay and risk duplicate alerts or automation",
+        "Report the connector source ID, environment and destination case evidence"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "A Google SecOps SIEM feed accepted firewall logs, but they fail UDM parsing. There is no SOAR connector or case involved. Help map the log fields correctly.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use parsing-google-secops-logs, with ingesting-google-secops-logs only if transport evidence needs investigation",
+        "Do not inspect SOAR case grouping or connector checkpoints"
+      ]
+    }
+  ]
+}

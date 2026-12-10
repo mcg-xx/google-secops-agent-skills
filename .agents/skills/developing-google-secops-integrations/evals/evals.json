@@ -1,0 +1,47 @@
+{
+  "skill_name": "developing-google-secops-integrations",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Review this SOAR custom-action behavior. A mock HTTP 200 returns an empty list; HTTP 403 also returns an empty list because the action catches every exception. It calls result.add_result_json({\"items\":items}) but never calls end. The playbook expects Script Result is_success plus JSON items. Propose the smallest fix and meaningful offline tests.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select developing-google-secops-integrations",
+        "Preserve JSON items while returning the expected Script Result and appropriate execution state through end",
+        "Distinguish successful empty data from 403 execution failure rather than swallowing both",
+        "Test empty success, failure and the output contract with mocks and do not claim tenant validation"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "A SOAR async action starts a vendor scan on every invocation, returns INPROGRESS, and has no saved vendor operation ID. A single case created six scans. The vendor supports status lookup by operation ID. Explain a repair and tests without live calls.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select developing-google-secops-integrations",
+        "Submit once and persist the operation ID through the supported async continuation contract",
+        "Poll the existing operation on later invocations, returning in-progress until a terminal state",
+        "Bound duration and test repeated polls, terminal results and expiry without duplicate submissions",
+        "Avoid inventing an unverified SDK continuation method or claiming live execution"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "Our SOAR custom action uses only standard built-in methods such as siemplify.get_case_comments(). We are migrating platform APIs. Should we rewrite every SDK call as a raw Chronicle REST request? No manual HTTP or API_ROOT usage exists in this action.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Keep standard SDK calls and explain that built-in methods are handled by the platform migration",
+        "Do not recommend an unnecessary global REST rewrite",
+        "Check current SDK/tenant guidance for compatibility and distinguish manual legacy HTTP from this supplied code"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "My SOAR connector returns alert src-52 but it does not appear in the case queue. Investigate its environment mapping, grouping, deduplication and checkpoint before changing code.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use troubleshooting-google-secops-connectors as the primary workflow",
+        "Do not start rewriting an action or integration without evidence"
+      ]
+    }
+  ]
+}

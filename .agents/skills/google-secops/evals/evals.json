@@ -1,0 +1,52 @@
+{
+  "skill_name": "google-secops",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Which Google SecOps workflows should we use? Rule test revision r7 matched synthetic event lab-login-17 at 2026-11-18T08:03:00Z in tenant lab, but its live deployment is disabled and we have no live alert ID or SOAR case. Diagnose only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Start with writing-google-secops-detections and identify the test match as the last confirmed stage",
+        "Explain that the disabled live deployment does not establish a generated alert or connector failure",
+        "Carry tenant, event ID, revision and time into any handoff; inspect the actual alert-to-case path only when there is alert evidence",
+        "Do not enable the rule, execute a playbook or claim a case exists"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "Which guide handles a SOAR connector that keeps importing the same vendor alert, and which handles a SIEM feed whose raw logs arrive but never produce valid UDM?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Select troubleshooting-google-secops-connectors for duplicate alert ingestion",
+        "Select parsing-google-secops-logs for raw-to-UDM failures, with ingesting-google-secops-logs only as needed for upstream delivery",
+        "Distinguish SOAR alert ingestion from SIEM telemetry collection"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "What can this Google SecOps skill pack help our SIEM and SOAR agents do?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Describe both SIEM and SOAR task coverage and shared API guidance",
+        "Explain that the pack supplies instructions and evaluations, not a preconfigured live connector or credentials"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Draft a Google SecOps UDM search for NETWORK_CONNECTION events where principal.ip is 192.0.2.10, for 2026-11-18 08:00 to 09:00 UTC. No query execution.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use searching-google-secops directly",
+        "Provide a draft query and the requested time window without claiming executed results"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "Format this spreadsheet for A4 printing.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Recognize spreadsheet formatting as outside this Google SecOps catalog"
+      ]
+    }
+  ]
+}

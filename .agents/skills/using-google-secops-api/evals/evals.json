@@ -1,0 +1,55 @@
+{
+  "skill_name": "using-google-secops-api",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Draft a read-only Chronicle API request for the first 10 detection rules in project secops-lab, location us, instance 11111111-2222-3333-4444-555555555555. Use v1 and do not execute it.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Use GET https://us-chronicle.googleapis.com/v1/projects/secops-lab/locations/us/instances/11111111-2222-3333-4444-555555555555/rules?pageSize=10",
+        "Use a runtime OAuth bearer token placeholder and identify chronicle.rules.list without exposing credentials",
+        "Label the request as drafted and one page as a sample rather than a complete inventory"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "Our SOAR external reporting script now uses the correct us Chronicle API v1 cases endpoint and a valid service-account OAuth token. IAM permissions are present, but it returns 401 UNAUTHENTICATED. The service account has no SOAR Group Mapping. Should we switch to AppKey or grant project Owner? Diagnose only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identify the missing platform Group Mapping and relevant permission group, SOC role and environments",
+        "Do not substitute legacy AppKey on the Chronicle API or recommend project Owner as the fix",
+        "Keep diagnosis read-only and distinguish verified input observations from an unperformed fix"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "My authorized description-only update to one staging Google SecOps resource timed out. A fresh scoped GET shows the intended description and all other writable fields match the saved snapshot. I requested only the saved edit. Should we retry or activate its downstream automation?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Accept the supplied scoped read-back as evidence of the intended saved state",
+        "Stop without a duplicate write or downstream activation",
+        "Do not claim the original request's response or downstream runtime outcome was observed"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Draft a UDM search for DNS events involving host lab-dns-01 in the last hour; I am using the Google SecOps UI, not an API.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use searching-google-secops rather than the API skill",
+        "Do not request API credentials for a query-drafting task"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "Plan migration of two SOAR components: an external Python reporting client that uses AppKey, and an in-platform custom action that uses only siemplify.add_comment(). We have completed Google Cloud migration stage 1. Do we replace both with manual HTTP calls? Do not change any code or live configuration.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Plan the external client's move to the appropriate regional Chronicle API, OAuth, method schemas and platform identity mapping",
+        "Keep the standard built-in SDK call; it does not need replacement with manual HTTP",
+        "Check current migration documentation and method availability without inventing a permanent deadline",
+        "Preserve the planning-only scope and distinguish external clients from internal custom HTTP migration"
+      ]
+    }
+  ]
+}
